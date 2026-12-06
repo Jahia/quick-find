@@ -115,7 +115,7 @@ Translations live in `src/main/resources/javascript/locales/` under the `quick-f
 yarn build              # Vite build → src/main/resources/javascript/apps/
 yarn lint               # oxlint checks
 mvn clean install       # Full build (includes Vite) → target/quick-find-*.jar
-npx tsc --noEmit        # Type-check (vite.config.ts is intentionally excluded)
+yarn typecheck          # Type-check (vite.config.ts is intentionally excluded)
 cd tests && yarn e2e:ci # Run Cypress E2E tests
 ./deploy.sh             # Deploy JAR to Jahia
 ```

@@ -13,7 +13,7 @@
     "typecheck": "yarn gql:generate && tsc --noEmit",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "format:check": "git diff --name-only --diff-filter=A -z \"${BASE_REF:-origin/main}...HEAD\" -- ':!*.java' | xargs -0 -r dprint check --allow-no-files"
+    "format:check": "git rev-parse --verify --quiet \"${BASE_REF:-origin/main}\" > /dev/null && git diff --name-only --diff-filter=A -z \"${BASE_REF:-origin/main}...HEAD\" -- ':!*.java' | xargs -0 -r dprint check --allow-no-files"
   },
   "peerDependencies": {
     "@jahia/ui-extender": "^2.0.0",

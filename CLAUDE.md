@@ -14,7 +14,7 @@ yarn build                    # Vite production build → src/main/resources/jav
 yarn build:dev                # Dev build with sourcemaps
 yarn lint                     # oxlint (JS/TS)
 yarn lint:fix                 # Auto-fix lint issues
-npx tsc --noEmit              # Type-check only (vite.config.ts intentionally excluded)
+yarn typecheck                # gql.tada output, then tsc --noEmit (vite.config.ts intentionally excluded)
 
 # Full build
 mvn clean install             # Maven build (runs Vite via frontend-maven-plugin) → target/quick-find-*.jar
@@ -58,7 +58,7 @@ Providers are framework-agnostic (no React hooks). They expose imperative factor
 
 ### Module Federation
 
-Vite builds with `@jahia/vite-federation-plugin` 0.2, which reads `package.json` as the federation manifest. Exposes `./init` entry. `peerDependencies` lists the singletons of app-shell 4 (`react`, `react-dom`, `i18next`, `react-i18next`, `@jahia/ui-extender`): the module imports the copy of app-shell and bundles none. `devDependencies` holds a copy of each at the version app-shell 4.0.0 provides, for the build and the types. `dependencies` (`@apollo/client`, `@jahia/moonstone`, `graphql`) are bundled and shared pooled. The build fails on a library in the wrong section. The module requires `app-shell=4.0` in `pom.xml`.
+Vite builds with `@jahia/vite-federation-plugin` 0.2, which reads `package.json` as the federation manifest. Exposes `./init` entry. `peerDependencies` lists the singletons of app-shell 4 (`react`, `react-dom`, `i18next`, `react-i18next`, `@jahia/ui-extender`): the module imports the copy of app-shell and bundles none. `devDependencies` holds a copy of each at the version app-shell 4.0.0 provides, for the build and the types. `dependencies` (`@apollo/client`, `@jahia/moonstone`, `gql.tada`, `graphql`) are bundled and shared pooled. The build fails on a library in the wrong section. The module requires `app-shell=4.0` in `pom.xml`.
 
 ### Java Backend
 
