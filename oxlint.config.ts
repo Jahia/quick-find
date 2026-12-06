@@ -23,8 +23,10 @@ export default {
   extends: [await load()],
   ignorePatterns: ["tests/**", "src/main/resources/javascript/**"],
   rules: {
-    // A rule of the former ESLint configuration. oxlint has no react/boolean-prop-naming.
+    // A rule of the former ESLint configuration.
     "typescript/no-shadow": "error",
+    // oxlint has no port of react/boolean-prop-naming, so the is*/has* naming of a boolean prop is
+    // a review rule.
     // Off: each one fails on code that predates oxlint.
     "jsx-a11y/no-noninteractive-element-interactions": "off",
     "jsx-a11y/prefer-tag-over-role": "off",

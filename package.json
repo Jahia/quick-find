@@ -8,12 +8,12 @@
   "scripts": {
     "gql:generate": "gql.tada generate-output",
     "gql:check": "gql.tada check",
-    "build": "yarn gql:generate && vite build",
+    "build": "yarn gql:generate && yarn gql:check && vite build",
     "build:dev": "yarn gql:generate && vite build --mode development",
     "typecheck": "yarn gql:generate && tsc --noEmit",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "format:check": "git rev-parse --verify --quiet \"${BASE_REF:-origin/main}\" > /dev/null && git diff --name-only --diff-filter=A -z \"${BASE_REF:-origin/main}...HEAD\" -- ':!*.java' | xargs -0 -r dprint check --allow-no-files"
+    "format:check": "git rev-parse --verify --quiet \"${BASE_REF:-origin/main}\" > /dev/null || { echo \"format:check: base ref ${BASE_REF:-origin/main} not found, run git fetch origin main\" >&2; exit 1; }; git diff --name-only --diff-filter=A -z \"${BASE_REF:-origin/main}...HEAD\" -- ':!*.java' | xargs -0 -r dprint check --allow-no-files"
   },
   "peerDependencies": {
     "@jahia/ui-extender": "^2.0.0",
@@ -29,7 +29,6 @@
     "graphql": "^16.13.1"
   },
   "devDependencies": {
-    "@0no-co/graphqlsp": "^1.19.0",
     "@jahia/ui-extender": "2.0.0",
     "@jahia/vite-federation-plugin": "0.2.1",
     "@types/react": "~18.3",
