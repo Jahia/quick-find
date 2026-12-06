@@ -6,8 +6,11 @@
   "type": "module",
   "packageManager": "yarn@4.13.0",
   "scripts": {
-    "build": "vite build",
-    "build:dev": "vite build --mode development",
+    "gql:generate": "gql.tada generate-output",
+    "gql:check": "gql.tada check",
+    "build": "yarn gql:generate && vite build",
+    "build:dev": "yarn gql:generate && vite build --mode development",
+    "typecheck": "yarn gql:generate && tsc --noEmit",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format:check": "git diff --name-only --diff-filter=A -z \"${BASE_REF:-origin/main}...HEAD\" -- ':!*.java' | xargs -0 -r dprint check --allow-no-files"
@@ -22,9 +25,11 @@
   "dependencies": {
     "@apollo/client": "^3.11.0",
     "@jahia/moonstone": "2.19.0",
+    "gql.tada": "^1.9.0",
     "graphql": "^16.13.1"
   },
   "devDependencies": {
+    "@0no-co/graphqlsp": "^1.19.0",
     "@jahia/ui-extender": "2.0.0",
     "@jahia/vite-federation-plugin": "0.2.1",
     "@types/react": "~18.3",

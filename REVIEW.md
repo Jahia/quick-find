@@ -1,6 +1,7 @@
 ---
 checks:
   - yarn lint
+  - yarn gql:check
   - yarn format:check
 ---
 

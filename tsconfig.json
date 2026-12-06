@@ -10,7 +10,14 @@
     "verbatimModuleSyntax": true,
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+    "plugins": [
+      {
+        "name": "gql.tada/ts-plugin",
+        "schema": "./schema.graphql",
+        "tadaOutputLocation": "./src/javascript/graphql-env.d.ts"
+      }
+    ]
   },
   "exclude": ["vite.config.ts", "oxlint.config.ts", "tests"]
 }

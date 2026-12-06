@@ -5,6 +5,31 @@ __metadata:
   version: 8
   cacheKey: 10c0
 
+"@0no-co/graphql.web@npm:^1.3.1, @0no-co/graphql.web@npm:^1.3.2":
+  version: 1.3.4
+  resolution: "@0no-co/graphql.web@npm:1.3.4"
+  peerDependencies:
+    graphql: ^14.0.0 || ^15.0.0 || ^16.0.0 || ^17.0.0
+  peerDependenciesMeta:
+    graphql:
+      optional: true
+  checksum: 10c0/58c61e16664121bd0974609890bf68135469fa1af23c70c3966cf50f0215efac7062a4ff2ded60faaf7575e420b73c0800467e46fc0440942d48490d2f6c13bd
+  languageName: node
+  linkType: hard
+
+"@0no-co/graphqlsp@npm:^1.17.3, @0no-co/graphqlsp@npm:^1.19.0":
+  version: 1.19.0
+  resolution: "@0no-co/graphqlsp@npm:1.19.0"
+  dependencies:
+    "@gql.tada/internal": "npm:^1.2.1"
+    graphql: "npm:^15.5.0 || ^16.0.0 || ^17.0.0"
+  peerDependencies:
+    graphql: ^15.5.0 || ^16.0.0 || ^17.0.0
+    typescript: ^5.0.0 || ^6.0.0 || ^7.1.0-0
+  checksum: 10c0/853e61f48025e0539261843af8c94f7cae9d9e69a8114ac566af72f02a8fcfa2f3d021ee433ce66b1fe51369cc6548f120d841fc593cdf48be163d1df22d80d4
+  languageName: node
+  linkType: hard
+
 "@apollo/client@npm:^3.11.0":
   version: 3.14.1
   resolution: "@apollo/client@npm:3.14.1"
@@ -267,6 +292,41 @@ __metadata:
   dependencies:
     retry: "npm:^0.13.1"
   checksum: 10c0/748a84fb0ab962f7867966f21dc24d1872c53c1656dd3352320fe69ad3b2043f2dfdb3be024c7636ce4904c5ba1da22d0f3558e489c3de578f5bb520f062d0fd
+  languageName: node
+  linkType: hard
+
+"@gql.tada/cli-utils@npm:1.9.6":
+  version: 1.9.6
+  resolution: "@gql.tada/cli-utils@npm:1.9.6"
+  dependencies:
+    "@0no-co/graphqlsp": "npm:^1.17.3"
+    "@gql.tada/internal": "npm:1.3.0"
+    graphql: "npm:^15.5.0 || ^16.0.0 || ^17.0.0"
+  peerDependencies:
+    "@0no-co/graphqlsp": ^1.16.0
+    "@gql.tada/svelte-support": 1.0.3
+    "@gql.tada/vue-support": 1.0.3
+    graphql: ^15.5.0 || ^16.0.0 || ^17.0.0
+    typescript: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+  peerDependenciesMeta:
+    "@gql.tada/svelte-support":
+      optional: true
+    "@gql.tada/vue-support":
+      optional: true
+  checksum: 10c0/39a2342f4f7e2825bc81700aa6312ae5cee5b11853d71df76a7c610c1e4a48ec4e59a0df9d3bc8b602940b5d412b65910f9005bfde38d999da8e41a2f3143eaa
+  languageName: node
+  linkType: hard
+
+"@gql.tada/internal@npm:1.3.0, @gql.tada/internal@npm:^1.2.1":
+  version: 1.3.0
+  resolution: "@gql.tada/internal@npm:1.3.0"
+  dependencies:
+    "@0no-co/graphql.web": "npm:^1.3.1"
+    jsonc-parser: "npm:^3.3.1"
+  peerDependencies:
+    graphql: ^15.5.0 || ^16.0.0 || ^17.0.0
+    typescript: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+  checksum: 10c0/8babd79b6e69c1029503f294c6db5e32629c5ac32501c8c4b53e3456ac5651aaf9ef31748198698e192fe4fd571b77d15046d83d36d4a0e8a213214a0994f654
   languageName: node
   linkType: hard
 
@@ -1028,6 +1088,23 @@ __metadata:
   languageName: node
   linkType: hard
 
+"gql.tada@npm:^1.9.0":
+  version: 1.11.6
+  resolution: "gql.tada@npm:1.11.6"
+  dependencies:
+    "@0no-co/graphql.web": "npm:^1.3.2"
+    "@0no-co/graphqlsp": "npm:^1.17.3"
+    "@gql.tada/cli-utils": "npm:1.9.6"
+    "@gql.tada/internal": "npm:1.3.0"
+  peerDependencies:
+    typescript: ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+  bin:
+    gql-tada: ./bin/cli.js
+    gql.tada: ./bin/cli.js
+  checksum: 10c0/596934d83be18f8c948e5823a31f4b0fcf94c23e8d31db168105685bae66e736bdaf9b4381e050597ef0e4fea09dcacf4daaae45adce7f59a930cbff3ee72227
+  languageName: node
+  linkType: hard
+
 "graceful-fs@npm:^4.2.6":
   version: 4.2.11
   resolution: "graceful-fs@npm:4.2.11"
@@ -1046,7 +1123,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql@npm:^16.13.1":
+"graphql@npm:^15.5.0 || ^16.0.0 || ^17.0.0, graphql@npm:^16.13.1":
   version: 16.13.1
   resolution: "graphql@npm:16.13.1"
   checksum: 10c0/0c7a9aea59504fbf3e0674f13ddb82935780f2a388e1db0ef41c3711c0ff8cb0a871c50d30d2d5288f32b946af3570d6f9ba8d13b03a330336f27121f9ac7a6b
@@ -1150,6 +1227,13 @@ __metadata:
   version: 4.0.0
   resolution: "js-tokens@npm:4.0.0"
   checksum: 10c0/e248708d377aa058eacf2037b07ded847790e6de892bbad3dac0abba2e759cb9f121b00099a65195616badcb6eca8d14d975cb3e89eb1cfda644756402c8aeed
+  languageName: node
+  linkType: hard
+
+"jsonc-parser@npm:^3.3.1":
+  version: 3.3.1
+  resolution: "jsonc-parser@npm:3.3.1"
+  checksum: 10c0/269c3ae0a0e4f907a914bf334306c384aabb9929bd8c99f909275ebd5c2d3bc70b9bcd119ad794f339dec9f24b6a4ee9cd5a8ab2e6435e730ad4075388fc2ab6
   languageName: node
   linkType: hard
 
@@ -1615,6 +1699,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "quickfind@workspace:."
   dependencies:
+    "@0no-co/graphqlsp": "npm:^1.19.0"
     "@apollo/client": "npm:^3.11.0"
     "@jahia/moonstone": "npm:2.19.0"
     "@jahia/ui-extender": "npm:2.0.0"
@@ -1622,6 +1707,7 @@ __metadata:
     "@types/react": "npm:~18.3"
     "@types/react-dom": "npm:~18.3"
     dprint: "npm:0.66.1"
+    gql.tada: "npm:^1.9.0"
     graphql: "npm:^16.13.1"
     i18next: "npm:23.16.8"
     oxlint: "npm:1.96.0"

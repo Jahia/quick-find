@@ -10,7 +10,7 @@ export type Workspace = "EDIT" | "LIVE";
  * Only `name` is selected; other valid schema fields (`displayName`, `icon`,
  * `hasOrderableChildNodes`) are not fetched.
  *
- * Corresponds to the `JCRNodeType` OBJECT type in graphql-schema.json.
+ * Corresponds to the `JCRNodeType` OBJECT type in schema.graphql.
  */
 export type GqlJcrNodeType = {
   name: string;
@@ -20,7 +20,7 @@ export type GqlJcrNodeType = {
  * GraphQL `JCRNode` as returned by `jcr.nodesByCriteria`, `jcr.nodeByPath`,
  * and `urlReverseLookup` in quick-find queries.
  *
- * Corresponds to the `JCRNode` INTERFACE type in graphql-schema.json.
+ * Corresponds to the `JCRNode` INTERFACE type in schema.graphql.
  * Only the fields actually selected by quick-find queries are declared here.
  *
  * `displayName` is nullable in the schema (String with a `language` arg);
@@ -41,7 +41,7 @@ export type GqlJcrNode = {
 /**
  * GraphQL `searchHitV2` as returned by the augmented-search endpoint.
  *
- * Corresponds to the `searchHitV2` OBJECT type in graphql-schema.json.
+ * Corresponds to the `searchHitV2` OBJECT type in schema.graphql.
  * Only the fields actually selected in `SEARCH_QUERY` are declared here.
  *
  * Other available fields (not selected): `score`, `tags`, `lastModified`,

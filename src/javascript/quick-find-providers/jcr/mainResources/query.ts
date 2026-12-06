@@ -1,6 +1,6 @@
-import { gql } from "@apollo/client";
+import { graphql } from "gql.tada";
 
-export const JCR_MAIN_RESOURCES_BY_CRITERIA_QUERY = gql`
+export const JCR_MAIN_RESOURCES_BY_CRITERIA_QUERY = graphql(`
   query JCRMainResourcesByCriteria(
     $limit: Int!
     $offset: Int!
@@ -51,4 +51,4 @@ export const JCR_MAIN_RESOURCES_BY_CRITERIA_QUERY = gql`
       }
     }
   }
-`;
+`);

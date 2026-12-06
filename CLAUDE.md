@@ -75,7 +75,7 @@ Default config in `src/main/resources/META-INF/configurations/org.jahia.pm.modul
 - **Imports**: Always include `.ts`/`.tsx` extensions in import paths
 - **CSS**: CSS Modules — `import s from "./Component.module.css"`
 - **File types**: `.tsx` for React components, `.ts` for hooks/utilities/queries
-- **GraphQL**: Queries in dedicated files (`*Query.ts`)
+- **GraphQL**: Queries in dedicated files (`*Query.ts`), written with `graphql()` of `gql.tada`. `yarn gql:check` validates them against `schema.graphql`, which `gql.tada generate-schema <jahia>/modules/graphql` writes from a Jahia with Augmented Search installed (send an `Origin` header)
 - **i18n**: Nested keys, always provide fallback string in `t()` calls, keep en/fr/de in sync (locales in `src/main/resources/javascript/locales/`)
 - **No `index.ts` barrel files** — import from specific files directly
 - **Boolean props**: Use `is*`/`has*` naming (oxlint does not enforce it)

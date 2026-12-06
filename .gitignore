@@ -21,3 +21,6 @@ src/main/resources/javascript/apps
 .env
 # Maven versions:set backups
 *.versionsBackup
+
+# gql.tada output, written by yarn gql:generate
+src/javascript/graphql-env.d.ts
