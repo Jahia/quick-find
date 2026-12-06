@@ -12,7 +12,7 @@ QuickFind is a Jahia CMS OSGi module providing a Spotlight-style search modal (�
 # Frontend
 yarn build                    # Vite production build → src/main/resources/javascript/apps/
 yarn build:dev                # Dev build with sourcemaps
-yarn lint                     # ESLint (JS/TS/JSON)
+yarn lint                     # oxlint (JS/TS)
 yarn lint:fix                 # Auto-fix lint issues
 npx tsc --noEmit              # Type-check only (vite.config.ts intentionally excluded)
 
@@ -78,7 +78,7 @@ Default config in `src/main/resources/META-INF/configurations/org.jahia.pm.modul
 - **GraphQL**: Queries in dedicated files (`*Query.ts`)
 - **i18n**: Nested keys, always provide fallback string in `t()` calls, keep en/fr/de in sync (locales in `src/main/resources/javascript/locales/`)
 - **No `index.ts` barrel files** — import from specific files directly
-- **Boolean props**: Use `is*`/`has*` naming (enforced by ESLint)
+- **Boolean props**: Use `is*`/`has*` naming (oxlint does not enforce it)
 - **Jahia first**: Check for existing Jahia equivalents (GraphQL fields, JCR services, Moonstone components, OSGi utilities) before building custom logic
 - **Escape user input** in JCR criteria and GraphQL variables
 - **Package name**: `"quickfind"` in package.json (not `"quick-find"`) — workaround for a Jahia UI rendering bug

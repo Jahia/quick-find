@@ -12,5 +12,5 @@
     "allowImportingTsExtensions": true,
     "noUncheckedSideEffectImports": true
   },
-  "exclude": ["vite.config.ts", "tests"]
+  "exclude": ["vite.config.ts", "oxlint.config.ts", "tests"]
 }

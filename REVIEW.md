@@ -1,5 +1,6 @@
 ---
 checks:
+  - yarn lint
   - yarn format:check
 ---
 

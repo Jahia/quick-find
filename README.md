@@ -113,7 +113,7 @@ Translations live in `src/main/resources/javascript/locales/` under the `quick-f
 
 ```bash
 yarn build              # Vite build → src/main/resources/javascript/apps/
-yarn lint               # ESLint checks
+yarn lint               # oxlint checks
 mvn clean install       # Full build (includes Vite) → target/quick-find-*.jar
 npx tsc --noEmit        # Type-check (vite.config.ts is intentionally excluded)
 cd tests && yarn e2e:ci # Run Cypress E2E tests
@@ -137,7 +137,7 @@ Contributions are welcome. Use this workflow for pull requests:
 
 - Never commit credentials or sensitive information.
 - Escape/validate user input before using it in JCR criteria or GraphQL variables.
-- Follow ESLint rules (`@jahia` preset); use `yarn lint:fix` when needed.
+- Follow the oxlint rules of `oxlint.config.ts`; use `yarn lint:fix` when needed.
 - Boolean React props should use `is*` / `has*` naming.
 - Do not silently swallow failures; surface issues with logs (`console.warn` at minimum).
 
