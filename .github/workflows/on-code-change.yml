@@ -24,6 +24,24 @@ jobs:
         with:
           auditci_level: critical
 
+  format-check:
+    name: Format check (added files)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable
+      - run: yarn install --immutable
+      # dprint checks only the files that the pull request adds. The static analysis lints the
+      # added Java lines.
+      - run: yarn format:check
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
+
   build:
     name: Build Module
     needs: update-signature
