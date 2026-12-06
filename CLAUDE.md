@@ -12,9 +12,9 @@ QuickFind is a Jahia CMS OSGi module providing a Spotlight-style search modal (�
 # Frontend
 yarn build                    # Vite production build → src/main/resources/javascript/apps/
 yarn build:dev                # Dev build with sourcemaps
-yarn lint                     # ESLint (JS/TS/JSON)
+yarn lint                     # oxlint (JS/TS)
 yarn lint:fix                 # Auto-fix lint issues
-npx tsc --noEmit              # Type-check only (vite.config.ts intentionally excluded)
+yarn typecheck                # gql.tada output, then tsc --noEmit (vite.config.ts intentionally excluded)
 
 # Full build
 mvn clean install             # Maven build (runs Vite via frontend-maven-plugin) → target/quick-find-*.jar
@@ -58,7 +58,7 @@ Providers are framework-agnostic (no React hooks). They expose imperative factor
 
 ### Module Federation
 
-Vite builds with `@jahia/vite-federation-plugin` 0.2, which reads `package.json` as the federation manifest. Exposes `./init` entry. `peerDependencies` lists the singletons of app-shell 4 (`react`, `react-dom`, `i18next`, `react-i18next`, `@jahia/ui-extender`): the module imports the copy of app-shell and bundles none. `devDependencies` holds a copy of each at the version app-shell 4.0.0 provides, for the build and the types. `dependencies` (`@apollo/client`, `@jahia/moonstone`, `graphql`) are bundled and shared pooled. The build fails on a library in the wrong section. The module requires `app-shell=4.0` in `pom.xml`.
+Vite builds with `@jahia/vite-federation-plugin` 0.2, which reads `package.json` as the federation manifest. Exposes `./init` entry. `peerDependencies` lists the singletons of app-shell 4 (`react`, `react-dom`, `i18next`, `react-i18next`, `@jahia/ui-extender`): the module imports the copy of app-shell and bundles none. `devDependencies` holds a copy of each at the version app-shell 4.0.0 provides, for the build and the types. `dependencies` (`@apollo/client`, `@jahia/moonstone`, `gql.tada`, `graphql`) are bundled and shared pooled. The build fails on a library in the wrong section. The module requires `app-shell=4.0` in `pom.xml`.
 
 ### Java Backend
 
@@ -75,10 +75,10 @@ Default config in `src/main/resources/META-INF/configurations/org.jahia.pm.modul
 - **Imports**: Always include `.ts`/`.tsx` extensions in import paths
 - **CSS**: CSS Modules — `import s from "./Component.module.css"`
 - **File types**: `.tsx` for React components, `.ts` for hooks/utilities/queries
-- **GraphQL**: Queries in dedicated files (`*Query.ts`)
+- **GraphQL**: Queries in dedicated files (`*Query.ts`), written with `graphql()` of `gql.tada`. `yarn gql:check` validates them against `schema.graphql`, which `gql.tada generate-schema <jahia>/modules/graphql` writes from a Jahia with Augmented Search installed (send an `Origin` header)
 - **i18n**: Nested keys, always provide fallback string in `t()` calls, keep en/fr/de in sync (locales in `src/main/resources/javascript/locales/`)
 - **No `index.ts` barrel files** — import from specific files directly
-- **Boolean props**: Use `is*`/`has*` naming (enforced by ESLint)
+- **Boolean props**: Use `is*`/`has*` naming (oxlint does not enforce it)
 - **Jahia first**: Check for existing Jahia equivalents (GraphQL fields, JCR services, Moonstone components, OSGi utilities) before building custom logic
 - **Escape user input** in JCR criteria and GraphQL variables
 - **Package name**: `"quickfind"` in package.json (not `"quick-find"`) — workaround for a Jahia UI rendering bug

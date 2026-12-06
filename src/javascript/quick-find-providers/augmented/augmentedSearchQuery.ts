@@ -4,10 +4,10 @@
  * SEARCH_QUERY — full-text search with pagination and excerpt highlighting.
  * SITE_INDEX_QUERY — checks if a site node has the augmented-search mixin.
  */
-import {gql} from '@apollo/client';
+import {graphql} from 'gql.tada';
 
 /** Full-text search via the augmented-search GraphQL endpoint. */
-export const SEARCH_QUERY = gql`
+export const SEARCH_QUERY = graphql(`
   query Search(
     $q: String!
     $siteKeys: [String]!
@@ -28,10 +28,10 @@ export const SEARCH_QUERY = gql`
       }
     }
   }
-`;
+`);
 
 // Checks whether the site node carries the mixin that enables augmented-search indexing.
-export const SITE_INDEX_QUERY = gql`
+export const SITE_INDEX_QUERY = graphql(`
   query CheckSiteIndexed($path: String!) {
     jcr {
       nodeByPath(path: $path) {
@@ -43,4 +43,4 @@ export const SITE_INDEX_QUERY = gql`
       }
     }
   }
-`;
+`);

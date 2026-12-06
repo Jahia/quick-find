@@ -17,9 +17,9 @@ Define queries in **dedicated files** (e.g. `myFeatureQuery.ts`), never inline i
 
 ```ts
 // myFeatureQuery.ts
-import { gql } from "@apollo/client";
+import { graphql } from "gql.tada";
 
-export const MY_QUERY = gql`
+export const MY_QUERY = graphql(`
   query MyQuery($param: String!, $siteKey: String!) {
     jcr {
       nodesByCriteria(
@@ -37,7 +37,7 @@ export const MY_QUERY = gql`
       }
     }
   }
-`;
+`);
 ```
 
 ---
@@ -336,21 +336,12 @@ function reset() {
 
 ## Schema Introspection Artifact
 
-Maintain a `graphql-schema.json` introspection file in the module for IDE support (GraphQL language server, Apollo VS Code extension for autocomplete and type validation).
+`schema.graphql` at the module root holds the GraphQL schema. gql.tada reads it to type each `graphql()` query, and `yarn gql:check` validates the queries against it.
 
-Generate it by running an introspection query against your development Jahia instance:
+Regenerate it from a development Jahia that runs Augmented Search. Jahia refuses a request with no `Origin` header:
 
 ```bash
-npx apollo client:download-schema --endpoint=http://localhost:8080/modules/graphql graphql-schema.json
-# or via yarn apollo script if configured
-```
-
-Reference it in Apollo VS Code extension config (`apollo.config.js`):
-
-```js
-module.exports = {
-  client: {
-    service: { localSchemaFile: "./graphql-schema.json" },
-  },
-};
+yarn gql.tada generate-schema http://localhost:8080/modules/graphql \
+  --header "Authorization: Basic <base64 of root:password>" \
+  --header "Origin: http://localhost:8080" --output schema.graphql
 ```
