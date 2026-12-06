@@ -1508,7 +1508,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@jahia/vite-federation-plugin@npm:^0.2.1":
+"@jahia/vite-federation-plugin@npm:0.2.1":
   version: 0.2.1
   resolution: "@jahia/vite-federation-plugin@npm:0.2.1"
   dependencies:
@@ -4921,7 +4921,7 @@ __metadata:
     "@jahia/eslint-config": "npm:^2.2.0"
     "@jahia/moonstone": "npm:2.19.0"
     "@jahia/ui-extender": "npm:2.0.0"
-    "@jahia/vite-federation-plugin": "npm:^0.2.1"
+    "@jahia/vite-federation-plugin": "npm:0.2.1"
     "@types/react": "npm:~18.3"
     "@types/react-dom": "npm:~18.3"
     "@typescript-eslint/eslint-plugin": "npm:^8.51.0"

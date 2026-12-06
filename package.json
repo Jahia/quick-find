@@ -26,7 +26,7 @@
   "devDependencies": {
     "@jahia/eslint-config": "^2.2.0",
     "@jahia/ui-extender": "2.0.0",
-    "@jahia/vite-federation-plugin": "^0.2.1",
+    "@jahia/vite-federation-plugin": "0.2.1",
     "@types/react": "~18.3",
     "@types/react-dom": "~18.3",
     "@typescript-eslint/eslint-plugin": "^8.51.0",
