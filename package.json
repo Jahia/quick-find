@@ -6,10 +6,14 @@
   "type": "module",
   "packageManager": "yarn@4.13.0",
   "scripts": {
-    "build": "vite build",
-    "build:dev": "vite build --mode development",
-    "lint": "eslint --ext js,jsx,ts,tsx,json,cjs,mjs .",
-    "lint:fix": "yarn lint --fix"
+    "gql:generate": "gql.tada generate-output",
+    "gql:check": "gql.tada check",
+    "build": "yarn gql:generate && yarn gql:check && vite build",
+    "build:dev": "yarn gql:generate && vite build --mode development",
+    "typecheck": "yarn gql:generate && tsc --noEmit",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format:check": "git rev-parse --verify --quiet \"${BASE_REF:-origin/main}\" > /dev/null || { echo \"format:check: base ref ${BASE_REF:-origin/main} not found, run git fetch origin main\" >&2; exit 1; }; git diff --name-only --diff-filter=A -z \"${BASE_REF:-origin/main}...HEAD\" -- ':!*.java' | xargs -0 -r dprint check --allow-no-files"
   },
   "peerDependencies": {
     "@jahia/ui-extender": "^2.0.0",
@@ -21,19 +25,17 @@
   "dependencies": {
     "@apollo/client": "^3.11.0",
     "@jahia/moonstone": "2.19.0",
+    "gql.tada": "^1.9.0",
     "graphql": "^16.13.1"
   },
   "devDependencies": {
-    "@jahia/eslint-config": "^2.2.0",
     "@jahia/ui-extender": "2.0.0",
-    "@jahia/vite-federation-plugin": "^0.2.1",
+    "@jahia/vite-federation-plugin": "0.2.1",
     "@types/react": "~18.3",
     "@types/react-dom": "~18.3",
-    "@typescript-eslint/eslint-plugin": "^8.51.0",
-    "@typescript-eslint/parser": "^8.51.0",
-    "eslint": "^8.57.1",
-    "eslint-plugin-json": "^4.0.1",
+    "dprint": "0.66.1",
     "i18next": "23.16.8",
+    "oxlint": "1.96.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-i18next": "15.7.4",

@@ -71,7 +71,7 @@ src/javascript/
 
 ## Code Quality
 
-- ESLint with `@jahia` preset; boolean props use `is*`/`has*` naming
+- oxlint through `oxlint.config.ts`; boolean props use `is*`/`has*` naming
 - No credentials in source code
 - Escape user input when constructing JCR criteria/queries
 
@@ -82,6 +82,6 @@ Deeper domain guidance lives in on-demand skills. Copilot loads these automatica
 - `moonstone-ui` — Typography, component catalog, Vite federation config
 - `jahia-frontend` — `window.jahia.apolloClient`, `registry.add()`, CSS modules, `globals.d.ts`
 - `jahia-config` — OSGi `.cfg` → JSP → `contextJsParameters` → accessor functions
-- `jahia-graphql-frontend` — `gql` queries, imperative `client.query()`, `nodesByCriteria`, stale filtering
+- `jahia-graphql-frontend` — `graphql()` queries of gql.tada, imperative `client.query()`, `nodesByCriteria`, stale filtering
 - `jahia-graphql-extension` — Java `@GraphQLTypeExtension`, OSGi registration, security
 - `jahia-ui-extensions-build-deploy` — Jahia UI extension build/package/deploy workflow, including recreating `deploy.sh` and provisioning API usage

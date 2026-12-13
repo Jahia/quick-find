@@ -1,7 +1,7 @@
-import { gql } from "@apollo/client";
+import { graphql } from "gql.tada";
 
 /** The query of the jContent site switcher (SiteSwitcher.jsx), without its cache fragment. */
-export const SITES_QUERY = gql`
+export const SITES_QUERY = graphql(`
   query QuickFindSites($displayLanguage: String!) {
     jcr {
       nodesByQuery(
@@ -28,4 +28,4 @@ export const SITES_QUERY = gql`
       }
     }
   }
-`;
+`);

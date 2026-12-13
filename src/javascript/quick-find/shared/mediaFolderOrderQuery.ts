@@ -1,4 +1,4 @@
-import { gql } from "@apollo/client";
+import { graphql } from "gql.tada";
 
 /**
  * The children of a media folder, in the order of jContent's media list.
@@ -8,7 +8,7 @@ import { gql } from "@apollo/client";
  * arguments of jContent's own query: `lastModified.value`, `content.data.size` and the
  * others. Folders come first, as in jContent.
  */
-export const MEDIA_FOLDER_ORDER_QUERY = gql`
+export const MEDIA_FOLDER_ORDER_QUERY = graphql(`
   query QuickFindMediaFolderOrder(
     $path: String!
     $language: String!
@@ -57,4 +57,4 @@ export const MEDIA_FOLDER_ORDER_QUERY = gql`
       }
     }
   }
-`;
+`);

@@ -9,7 +9,7 @@ description: "Use when adding a custom GraphQL field to the Jahia DXGraphQL API 
 
 Load this skill when you need to expose a new GraphQL field from Java in a Jahia OSGi module.
 
-> **Check the schema first.** Before creating a new extension, verify that no existing Jahia GraphQL field already satisfies the requirement. Open the GraphQL playground at `/modules/graphql` on your Jahia instance, or inspect the `graphql-schema.json` introspection artifact in the project. Only build a custom extension when no Jahia equivalent exists.
+> **Check the schema first.** Before creating a new extension, verify that no existing Jahia GraphQL field already satisfies the requirement. Open the GraphQL playground at `/modules/graphql` on your Jahia instance, or read `schema.graphql` at the module root. Only build a custom extension when no Jahia equivalent exists.
 
 ---
 

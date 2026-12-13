@@ -1,6 +1,6 @@
-import { gql } from "@apollo/client";
+import { graphql } from "gql.tada";
 
-export const URL_REVERSE_LOOKUP_QUERY = gql`
+export const URL_REVERSE_LOOKUP_QUERY = graphql(`
   query UrlReverseLookup($url: String!, $siteKey: String!, $language: String!) {
     fuzzyUrlAndPathLookup(url: $url, siteKey: $siteKey) {
       displayName(language: $language)
@@ -13,4 +13,4 @@ export const URL_REVERSE_LOOKUP_QUERY = gql`
       }
     }
   }
-`;
+`);
