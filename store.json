@@ -1,0 +1,58 @@
+{
+  "name": "quick-find",
+  "groupId": "org.jahia.pm.modules",
+  "title": "Quick Find",
+  "description": "store/description.md",
+  "license": "MIT",
+  "author": "Jahia Solutions Group",
+  "authorUrl": "https://www.jahia.com",
+  "requiredVersion": "8.2.2.0",
+  "dependencies": [
+    "default",
+    "graphql-dxm-provider",
+    "jcontent",
+    "app-shell"
+  ],
+  "versions": [
+    {
+      "version": "0.11.0",
+      "artifact": "https://devtools.jahia.com/nexus/content/groups/public/org/jahia/pm/modules/quick-find/0.11.0/quick-find-0.11.0.jar",
+      "sha256": "2c2d60faa6b896af0718bb61aa7de50b6f2bf53aa044c4dfbce19d5280a6fe4b",
+      "date": "2026-11-24",
+      "tag": "0_11_0",
+      "notes": "store/0.11.0/notes.md"
+    },
+    {
+      "version": "0.10.1",
+      "artifact": "https://devtools.jahia.com/nexus/content/groups/public/org/jahia/pm/modules/quick-find/0.10.1/quick-find-0.10.1.jar",
+      "sha256": "c9593ca024b60cf9c9da86dcdf8909d22a8d01a052744e9c8d5118fd02e170db",
+      "date": "2026-10-27",
+      "tag": "0_10_1",
+      "notes": "store/0.10.1/notes.md"
+    },
+    {
+      "version": "0.10.0",
+      "artifact": "https://devtools.jahia.com/nexus/content/groups/public/org/jahia/pm/modules/quick-find/0.10.0/quick-find-0.10.0.jar",
+      "sha256": "bc6fac45755ec9a4355203d06c5707ca71452d0fa71635541de95c319a53afc3",
+      "date": "2026-10-26",
+      "tag": "0_10_0",
+      "notes": "store/0.10.0/notes.md"
+    },
+    {
+      "version": "0.9.2",
+      "artifact": "https://devtools.jahia.com/nexus/content/groups/public/org/jahia/pm/modules/quick-find/0.9.2/quick-find-0.9.2.jar",
+      "sha256": "cecaefeedef7e825ba3c086be61666b3e89627689a58b88257e559ffce91399b",
+      "date": "2026-10-21",
+      "tag": "0_9_2",
+      "notes": "store/0.9.2/notes.md"
+    },
+    {
+      "version": "0.9.1",
+      "artifact": "https://devtools.jahia.com/nexus/content/groups/public/org/jahia/pm/modules/quick-find/0.9.1/quick-find-0.9.1.jar",
+      "sha256": "13b7fd927dd971b15a733d3f25bf0a71d5efcd197384ceea3e956c3befb20f82",
+      "date": "2026-10-02",
+      "tag": "0_9_1",
+      "notes": "store/0.9.1/notes.md"
+    }
+  ]
+}
